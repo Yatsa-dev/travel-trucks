@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchTrucks } from "../../redux/truck/operations";
@@ -6,9 +6,10 @@ import TruckList from "../../components/TruckList/TruckList";
 import Filters from "../../components/Filters/Filters";
 import { selectFilteredTrucks } from "../../redux/filters/selectors";
 import { isLoading } from "../../redux/truck/selectors";
+import { AppDispatch } from "../../redux/store";
 
-const Catalog = () => {
-  const dispatch = useDispatch();
+const Catalog: React.FC = () => {
+  const dispatch = useDispatch<AppDispatch>();
   const filteredTrucks = useSelector(selectFilteredTrucks);
   const loading = useSelector(isLoading);
   const [visibleCount, setVisibleCount] = useState(4);

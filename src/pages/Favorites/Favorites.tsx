@@ -1,13 +1,14 @@
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { selectFavorites } from "../../redux/favorites/selectors";
 import { selectTrucks, isLoading } from "../../redux/truck/selectors";
 import { fetchTrucks } from "../../redux/truck/operations";
 import TruckList from "../../components/TruckList/TruckList";
 import Loader from "../../components/Loader/Loader";
+import { AppDispatch } from "../../redux/store";
 
-const Favorites = () => {
-  const dispatch = useDispatch();
+const Favorites: React.FC = () => {
+  const dispatch = useDispatch<AppDispatch>();
   const favorites = useSelector(selectFavorites);
   const allTrucks = useSelector(selectTrucks);
   const loading = useSelector(isLoading);
@@ -39,4 +40,5 @@ const Favorites = () => {
     </div>
   );
 };
+
 export default Favorites;

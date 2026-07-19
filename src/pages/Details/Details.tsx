@@ -1,3 +1,4 @@
+import React from "react";
 import { Helmet } from "react-helmet-async";
 import { useDispatch } from "react-redux";
 import { useParams } from "react-router-dom";
@@ -5,13 +6,16 @@ import { useEffect } from "react";
 import { Toaster } from "react-hot-toast";
 import { fetchTruckDetails } from "../../redux/truck/operations";
 import TruckCard from "../../components/TruckCard/TruckCard";
+import { AppDispatch } from "../../redux/store";
 
-const Details = () => {
-  const dispatch = useDispatch();
-  const { id } = useParams();
+const Details: React.FC = () => {
+  const dispatch = useDispatch<AppDispatch>();
+  const { id } = useParams<{ id: string }>();
 
   useEffect(() => {
-    dispatch(fetchTruckDetails(id));
+    if (id) {
+      dispatch(fetchTruckDetails(id));
+    }
   }, [dispatch, id]);
 
   return (

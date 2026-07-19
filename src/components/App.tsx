@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import React, { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 import Layout from "./Layout/Layout";
 import Loader from "./Loader/Loader";
@@ -9,7 +9,7 @@ const Favorites = lazy(() => import("../pages/Favorites/Favorites"));
 const NotFound = lazy(() => import("../pages/NotFound/NotFound"));
 const Details = lazy(() => import("../pages/Details/Details"));
 
-function App() {
+const App: React.FC = () => {
   return (
     <>
       <Suspense fallback={<Loader />}>

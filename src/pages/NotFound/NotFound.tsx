@@ -1,7 +1,8 @@
+import React from "react";
 import { Helmet } from "react-helmet-async";
 import NotFoundImage from "../../images/404.svg?react";
 
-const NotFound = () => {
+const NotFound: React.FC = () => {
   return (
     <>
       <Helmet>
