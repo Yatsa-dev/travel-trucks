@@ -1,13 +1,14 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { fetchTruckDetails, fetchTrucks } from "./operations";
 import { initialState } from "./initialState";
+import { TrucksState } from "../../types";
 
-const handleRejected = (state, action) => {
+const handleRejected = (state: TrucksState, action: any) => {
   state.isLoading = false;
   state.error = action.payload;
 };
 
-const handlePending = (state) => {
+const handlePending = (state: TrucksState) => {
   state.isLoading = true;
   state.error = null;
 };
@@ -15,6 +16,7 @@ const handlePending = (state) => {
 const truckSlice = createSlice({
   name: "trucks",
   initialState: initialState,
+  reducers: {},
   extraReducers: (builder) => {
     builder
       .addCase(fetchTrucks.pending, handlePending)

@@ -1,10 +1,13 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { FavoritesState } from "../../types";
+
+const initialState: FavoritesState = { items: [] };
 
 const slice = createSlice({
   name: "favorites",
-  initialState: { items: [] },
+  initialState,
   reducers: {
-    toggleFavorite(state, action) {
+    toggleFavorite(state, action: PayloadAction<string>) {
       const index = state.items.indexOf(action.payload);
       if (index !== -1) {
         state.items.splice(index, 1);
