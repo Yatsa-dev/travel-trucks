@@ -1,4 +1,10 @@
-export const featuresOptions = [
+export interface FeatureOption {
+  value: string;
+  icon: string;
+  label: string;
+}
+
+export const featuresOptions: FeatureOption[] = [
   { value: "AC", icon: "wind", label: "AC" },
   { value: "automatic", icon: "automatic", label: "Automatic" },
   { value: "kitchen", icon: "cup", label: "Kitchen" },

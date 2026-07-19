@@ -1,4 +1,11 @@
-export const features = [
+export interface FeatureItem {
+  key: string;
+  label: string;
+  svg: string;
+  value?: string;
+}
+
+export const features: FeatureItem[] = [
   {
     key: "transmission",
     label: "Automatic",

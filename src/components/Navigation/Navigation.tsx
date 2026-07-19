@@ -1,7 +1,7 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, NavLinkRenderProps } from "react-router-dom";
 import clsx from "clsx";
 
-const activeLink = ({ isActive }) => {
+const activeLink = ({ isActive }: NavLinkRenderProps): string => {
   return clsx(
     isActive ? "text-buttonHover !text-buttonHover" : "hover:text-buttonHover"
   );
