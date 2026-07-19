@@ -9,7 +9,26 @@ import {
   PURGE,
   REGISTER,
 } from "redux-persist";
-import storage from "redux-persist/lib/storage";
+const storage = {
+  getItem: (key: string) => {
+    if (typeof window !== "undefined") {
+      return Promise.resolve(localStorage.getItem(key));
+    }
+    return Promise.resolve(null);
+  },
+  setItem: (key: string, value: string) => {
+    if (typeof window !== "undefined") {
+      localStorage.setItem(key, value);
+    }
+    return Promise.resolve();
+  },
+  removeItem: (key: string) => {
+    if (typeof window !== "undefined") {
+      localStorage.removeItem(key);
+    }
+    return Promise.resolve();
+  },
+};
 import { truckReducer } from "./truck/slice";
 import { filtersReducer } from "./filters/slice";
 import { favoritesReducer } from "./favorites/slice";
