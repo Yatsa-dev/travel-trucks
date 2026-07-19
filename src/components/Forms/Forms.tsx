@@ -1,7 +1,8 @@
 import React from "react";
 import { Field, Form, Formik, FormikHelpers } from "formik";
 import * as Yup from "yup";
-import DatePicker, { registerLocale } from "react-datepicker";
+import ReactDatePicker, { registerLocale } from "react-datepicker";
+const DatePicker = (ReactDatePicker as any).default ?? ReactDatePicker;
 import "react-datepicker/dist/react-datepicker.css";
 import { enGB } from "date-fns/locale";
 import toast from "react-hot-toast";
