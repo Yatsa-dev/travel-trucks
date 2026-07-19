@@ -1,5 +1,5 @@
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useEffect, useState } from "react";
 import { Field, Form, Formik } from "formik";
 import * as Yup from "yup";
 import icons from "../../icons/sprite.svg";
@@ -9,13 +9,14 @@ import CheckboxFilter from "../CheckboxFilter/CheckboxFilter";
 import RadioFilter from "../RadioFilter/RadioFilter";
 import { featuresOptions } from "../../data/featuresOptions";
 import { vehicleTypes } from "../../data/vehicleTypes";
+import { AppDispatch } from "../../redux/store";
 
 const LocationSchema = Yup.object().shape({
   location: Yup.string(),
 });
 
-const Filters = () => {
-  const dispatch = useDispatch();
+const Filters: React.FC = () => {
+  const dispatch = useDispatch<AppDispatch>();
   const filters = useSelector(selectFilters);
   const [hasText, setHasText] = useState(false);
 
@@ -55,9 +56,10 @@ const Filters = () => {
                 name="location"
                 type="text"
                 placeholder="City"
-                onInput={(e) => {
-                  setHasText(e.target.value !== "");
-                  setFieldValue("location", e.target.value);
+                onInput={(e: React.FormEvent<HTMLInputElement>) => {
+                  const target = e.target as HTMLInputElement;
+                  setHasText(target.value !== "");
+                  setFieldValue("location", target.value);
                 }}
               />
               <svg

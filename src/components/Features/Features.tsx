@@ -1,7 +1,13 @@
+import React from "react";
 import { features } from "../../data/featuresData";
 import icons from "../../icons/sprite.svg";
+import { Camper } from "../../types";
 
-const Features = ({ truck }) => {
+interface FeaturesProps {
+  truck: Camper;
+}
+
+const Features: React.FC<FeaturesProps> = ({ truck }) => {
   return (
     <div className="flex flex-wrap gap-[8px]">
       {features.map(({ key, label, svg, value }) => {

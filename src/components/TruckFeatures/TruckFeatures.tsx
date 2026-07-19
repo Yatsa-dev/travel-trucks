@@ -1,13 +1,14 @@
+import React from "react";
 import { useSelector } from "react-redux";
 import ClientForm from "../Forms/Forms";
 import Features from "../Features/Features";
 import { selectTruck } from "../../redux/truck/selectors";
 import { truckDetails } from "../../data/truckDetails";
 
-const TruckFeatures = () => {
+const TruckFeatures: React.FC = () => {
   const truck = useSelector(selectTruck);
 
-  const capitalizeFirstLetter = (text) => {
+  const capitalizeFirstLetter = (text: string) => {
     if (typeof text === "string" && text.length > 0) {
       return text.charAt(0).toUpperCase() + text.slice(1);
     }

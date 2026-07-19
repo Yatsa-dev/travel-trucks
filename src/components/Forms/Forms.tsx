@@ -1,13 +1,22 @@
-import { Field, Form, Formik } from "formik";
+import React from "react";
+import { Field, Form, Formik, FormikHelpers } from "formik";
 import * as Yup from "yup";
-import DatePicker from "react-datepicker";
+import DatePicker, { registerLocale } from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { registerLocale } from "react-datepicker";
-import enGB from "date-fns/locale/en-GB";
+import { enGB } from "date-fns/locale";
 import toast from "react-hot-toast";
-import { useState } from "react";
 
-registerLocale("en-GB", enGB);
+registerLocale("en-GB", enGB as any);
+
+interface FormValues {
+  name: string;
+  email: string;
+  dateRange: {
+    start: Date | null;
+    end: Date | null;
+  };
+  comment: string;
+}
 
 const Schema = Yup.object().shape({
   name: Yup.string().required("Name is required"),
@@ -19,8 +28,8 @@ const Schema = Yup.object().shape({
   }),
 });
 
-const Forms = () => {
-  const handleSubmit = async (values, { resetForm }) => {
+const Forms: React.FC = () => {
+  const handleSubmit = async (values: FormValues, { resetForm }: FormikHelpers<FormValues>) => {
     toast.loading("Sending...");
 
     const formData = new FormData();
@@ -28,23 +37,28 @@ const Forms = () => {
     formData.append("name", values.name);
     formData.append("email", values.email);
     formData.append("message", values.comment || "No comment provided");
-    formData.append("start_date", values.dateRange.start);
-    formData.append("end_date", values.dateRange.end);
+    formData.append("start_date", values.dateRange.start ? values.dateRange.start.toISOString() : "");
+    formData.append("end_date", values.dateRange.end ? values.dateRange.end.toISOString() : "");
 
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      body: formData,
-    });
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
 
-    const data = await response.json();
+      const data = await response.json();
 
-    if (data.success) {
+      if (data.success) {
+        toast.dismiss();
+        toast.success("Form Submitted Successfully");
+        resetForm();
+      } else {
+        toast.dismiss();
+        toast.error(`Error: ${data.message}`);
+      }
+    } catch (err: any) {
       toast.dismiss();
-      toast.success("Form Submitted Successfully");
-      resetForm();
-    } else {
-      toast.dismiss();
-      toast.error(`Error: ${data.message}`);
+      toast.error(`Error: ${err.message || "Failed to submit form"}`);
     }
   };
 
@@ -113,7 +127,7 @@ const Forms = () => {
                   id="date"
                   selected={values.dateRange?.start}
                   onChange={(dates) => {
-                    const [start, end] = dates;
+                    const [start, end] = dates as [Date | null, Date | null];
                     setFieldValue("dateRange", { start, end });
                   }}
                   startDate={values.dateRange?.start}

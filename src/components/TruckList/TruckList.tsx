@@ -1,9 +1,15 @@
+import React from "react";
 import TruckItem from "../TruckItem/TruckItem";
 import { useSelector } from "react-redux";
 import { isLoading } from "../../redux/truck/selectors";
 import Loader from "../Loader/Loader";
+import { Camper } from "../../types";
 
-const TruckList = ({ filteredTrucks }) => {
+interface TruckListProps {
+  filteredTrucks: Camper[];
+}
+
+const TruckList: React.FC<TruckListProps> = ({ filteredTrucks }) => {
   const loading = useSelector(isLoading);
   if (loading) {
     return <Loader />;

@@ -1,12 +1,19 @@
+import React from "react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import icons from "../../icons/sprite.svg";
 import Features from "../Features/Features";
 import { selectFavorites } from "../../redux/favorites/selectors";
 import { toggleFavorite } from "../../redux/favorites/slice";
+import { Camper } from "../../types";
+import { AppDispatch } from "../../redux/store";
 
-const TruckItem = ({ truck }) => {
-  const dispatch = useDispatch();
+interface TruckItemProps {
+  truck: Camper;
+}
+
+const TruckItem: React.FC<TruckItemProps> = ({ truck }) => {
+  const dispatch = useDispatch<AppDispatch>();
   const favorites = useSelector(selectFavorites);
   const isFavorite = Array.isArray(favorites) && favorites.includes(truck.id);
 

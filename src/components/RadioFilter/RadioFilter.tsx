@@ -1,7 +1,15 @@
+import React from "react";
 import { Field } from "formik";
 import icons from "../../icons/sprite.svg";
 
-const RadioFilter = ({ name, value, icon, label }) => (
+interface RadioFilterProps {
+  name: string;
+  value: string;
+  icon: string;
+  label: string;
+}
+
+const RadioFilter: React.FC<RadioFilterProps> = ({ name, value, icon, label }) => (
   <label>
     <Field
       className="radioGroup hidden"

@@ -1,3 +1,4 @@
+import React from "react";
 import { useSelector } from "react-redux";
 import { Navigate, NavLink, Route, Routes } from "react-router-dom";
 import icons from "../../icons/sprite.svg";
@@ -5,7 +6,7 @@ import { selectTruck } from "../../redux/truck/selectors";
 import TruckFeatures from "../TruckFeatures/TruckFeatures";
 import TruckReviews from "../TruckReviews/TruckReviews";
 
-const TruckCard = () => {
+const TruckCard: React.FC = () => {
   const truck = useSelector(selectTruck);
   const { name, rating, reviews, location, price, gallery, description } =
     truck;

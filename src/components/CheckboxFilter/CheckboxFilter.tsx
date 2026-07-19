@@ -1,7 +1,15 @@
+import React from "react";
 import { Field } from "formik";
 import icons from "../../icons/sprite.svg";
 
-const CheckboxFilter = ({ name, value, icon, label }) => (
+interface CheckboxFilterProps {
+  name: string;
+  value: string;
+  icon: string;
+  label: string;
+}
+
+const CheckboxFilter: React.FC<CheckboxFilterProps> = ({ name, value, icon, label }) => (
   <label>
     <Field
       className="checkGroup hidden"
